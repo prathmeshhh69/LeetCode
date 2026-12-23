@@ -13,29 +13,11 @@ class Solution {
 public:
     int minDepth(TreeNode* root) {
         if(root==NULL)return 0;
-        queue<TreeNode* >q;
+        if(root->left==NULL && root->right==NULL)return 1;
 
-        q.push(root);
-        int depth=1;
+        int Ld=root->left!=NULL ? minDepth(root->left) : INT_MAX;
+        int Rd=root->right!=NULL ? minDepth(root->right) : INT_MAX;
 
-        while(!q.empty()){
-            int n=q.size();
-
-            while(n--){
-                TreeNode* temp=q.front();
-                q.pop();
-                if(temp->left==NULL && temp->right==NULL){
-                    return depth;
-                }
-                if(temp->left!=NULL){
-                    q.push(temp->left);
-                }
-                if(temp->right!=NULL){
-                    q.push(temp->right);
-                }
-            }
-            depth++;
-        }
-        return -1;
+        return 1+min(Ld,Rd);
     }
 };
