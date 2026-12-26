@@ -17,7 +17,7 @@ public:
         for(auto it:mpp){
            if(it.second==1)result.push_back(it.first);
         }
-        sort(result.begin(), result.end());
+        // sort(result.begin(), result.end());
         return result;
     }
 };
