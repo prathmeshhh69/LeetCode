@@ -7,11 +7,11 @@ public:
         int n=nums.size();
 
         while(r < n){
-            if(nums[r]==1){
-                int length=r-l;
-                maxLength=max(maxLength,length);
-            }
-            else if(nums[r]==0){
+            // if(nums[r]==1){
+            //     int length=r-l;
+            //     maxLength=max(maxLength,length);
+            // }
+            if(nums[r]==0){
                 zeroCount++;
             }
             while(zeroCount==2){
