@@ -11,21 +11,13 @@
  */
 class Solution {
 public:
-    void inorder(vector<int>& traversal,TreeNode* root){
-        if(root==NULL)return;
-
-        inorder(traversal,root->left);
-        traversal.push_back(root->val);
-        inorder(traversal,root->right);
-    }
     bool isValidBST(TreeNode* root) {
+        return isValid(root,LLONG_MIN,LLONG_MAX);
+    }
+    bool isValid(TreeNode* root,long long mini,long long maxi){
         if(root==NULL)return true;
-        vector<int>traversal;
-        inorder(traversal,root);
-        for(int i=1; i<traversal.size(); i++){
-            if(traversal[i-1] >= traversal[i])return false;
-            
-        }
-        return true;
+
+        if(root->val >= maxi || root->val <= mini)return false;
+        return isValid(root->left,mini, root->val) && isValid(root->right,root->val,maxi);;   
     }
 };
